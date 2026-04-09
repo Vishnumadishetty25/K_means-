@@ -1,0 +1,9 @@
+change the file directory (cd C:\Users\sruja\OneDrive\Desktop\k_means)
+
+conda create -n kmeans python=3.11
+
+conda activate kmeans 
+
+pip install flask scikit-learn matplotlib numpy pandas seaborn  openpyxl
+
+python app.py

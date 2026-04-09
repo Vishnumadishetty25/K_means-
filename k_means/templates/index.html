@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Entry</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="form-container">
+    <h1>Customer Entry Form</h1>
+    <form method="POST" action="/add">
+        <div class="form-group">
+            <label>Name:</label>
+            <input type="text" name="name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Gender:</label>
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Age:</label>
+            <input type="number" name="age" required>
+        </div>
+
+        <div class="form-group">
+            <label>Annual Income (₹):</label>
+            <input type="number" name="income" required>
+        </div>
+
+        <div class="form-group">
+            <label>Number of Orders Placed:</label>
+            <input type="number" name="orders" required>
+        </div>
+
+        <div class="form-group full-width">
+            <label>Type of Goods Purchased (Select Multiple):</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="goods" value="Groceries"> Groceries</label>
+                <label><input type="checkbox" name="goods" value="Electronics"> Electronics</label>
+                <label><input type="checkbox" name="goods" value="Clothing"> Clothing</label>
+                <label><input type="checkbox" name="goods" value="Home Appliances"> Home Appliances</label>
+                <label><input type="checkbox" name="goods" value="Beauty Products"> Beauty Products</label>
+                <label><input type="checkbox" name="goods" value="Sports Equipment"> Sports Equipment</label>
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label>E-commerce Platforms Used (Select Multiple):</label>
+            <div class="checkbox-group">
+                <label><input type="checkbox" name="platforms" value="Amazon"> Amazon</label>
+                <label><input type="checkbox" name="platforms" value="Flipkart"> Flipkart</label>
+                <label><input type="checkbox" name="platforms" value="Myntra"> Myntra</label>
+                <label><input type="checkbox" name="platforms" value="Meesho"> Meesho</label>
+                <label><input type="checkbox" name="platforms" value="Ajio"> Ajio</label>
+                <label><input type="checkbox" name="platforms" value="Snapdeal"> Snapdeal</label>
+                <label><input type="checkbox" name="platforms" value="Tata Cliq"> Tata Cliq</label>
+                <label><input type="checkbox" name="platforms" value="Shopclues"> Shopclues</label>
+            </div>
+        </div>
+
+        <button type="submit">Add Customer</button>
+    </form>
+    <a href="/login"class="admin-link">Go to Admin Portal →</a>
+</div>
+</body>
+</html>

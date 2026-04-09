@@ -1,0 +1,259 @@
+<!-- templates/admin.html (fully updated) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    /* --- Dark Neon Overrides / Layout --- */
+    .container {
+      width: 92%;
+      max-width: 1200px;
+      margin: 28px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #58a6ff;
+      margin-bottom: 10px;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      color: #9fbfff;
+      text-align: left;
+      margin-top: 22px;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #0f1419;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(31,111,235,0.12);
+    }
+
+    th {
+      background: linear-gradient(90deg, rgba(31,111,235,0.95), rgba(24,72,205,0.95));
+      color: white;
+      font-weight: 700;
+      padding: 12px 10px;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+      text-align: center;
+    }
+
+    td {
+      padding: 10px;
+      color: #dfefff;
+      font-size: 14px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    tr:hover td {
+      background: rgba(88,166,255,0.02);
+    }
+
+    .meta {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      justify-content: flex-start;
+      margin-top: 12px;
+      color: #9fbfff;
+      font-size: 14px;
+    }
+
+    .cluster-labels {
+      margin-top: 14px;
+      background: #0d1117;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(31,111,235,0.10);
+      color: #dfefff;
+      box-shadow: 0 6px 18px rgba(31,111,235,0.04);
+    }
+
+    .cluster-labels ul { margin: 8px 0 0 18px; padding: 0; }
+    .cluster-labels li { margin-bottom: 6px; font-size: 14px; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .chart-box {
+      background: linear-gradient(180deg, rgba(13,17,23,0.95), rgba(17,22,28,0.95));
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid rgba(31,111,235,0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .chart-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .chart-title {
+      margin-top: 8px;
+      color: #58a6ff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .download-btn {
+      display: inline-block;
+      margin-left: auto;
+      padding: 10px 16px;
+      background: linear-gradient(135deg,#1f6feb,#3b82f6);
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid rgba(88,166,255,0.5);
+    }
+
+    .download-wrap {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .logout-btn {
+      display: inline-block;
+      margin: 26px auto;
+      padding: 10px 18px;
+      background: linear-gradient(135deg,#d32f2f,#ff1744);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      border: 1px solid rgba(255,100,100,0.15);
+    }
+
+    @media (max-width: 800px) {
+      .meta { flex-direction: column; align-items:flex-start; gap:8px; }
+      th, td { font-size: 13px; padding: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Admin Dashboard</h1>
+
+    <h2>Customer Data Table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Gender</th>
+          <th>Age</th>
+          <th>Annual Income (₹)</th>
+          <th>Cluster</th>
+          <th>Cluster Label</th>
+          <th>Goods Purchased</th>
+          <th>Platforms Used</th>
+          <th>Orders</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in data %}
+        <tr>
+          <td>{{ d['name'] }}</td>
+          <td>{{ d['gender'] }}</td>
+          <td>{{ d['age'] }}</td>
+          <td>{{ "{:,.2f}".format(d['income']) }}</td>
+          <td>Cluster {{ d['cluster'] + 1 }}</td>
+          <td>{{ d.get('cluster_label', '') }}</td>
+          <td>{{ d['goods'] | join(', ') }}</td>
+          <td>{{ d['platforms'] | join(', ') }}</td>
+          <td>{{ d['orders'] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="download-wrap">
+      <div class="meta">
+        <div>Number of customers: <strong>{{ data|length }}</strong></div>
+        <div>Detected clusters: <strong>{{ cluster_info|length }}</strong></div>
+      </div>
+      <div>
+        <a class="download-btn" href="{{ url_for('download_report') }}">Download XLSX</a>
+      </div>
+    </div>
+
+    <div class="cluster-labels">
+      <strong>Cluster descriptions</strong>
+      <ul>
+        {% for idx, info in cluster_info.items() %}
+          <li><strong>Cluster {{ idx + 1 }}:</strong> {{ info['label'] }} — centroid (age: {{ info['centroid']['age'] }}, income: {{ info['centroid']['income'] }}, orders: {{ info['centroid']['orders'] }})</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <h2 style="margin-top:18px">Analytics & Charts</h2>
+    <div class="charts-grid">
+      <div class="chart-box">
+        <img src="{{ url_for('static', filename='piechart.png') }}" alt="Segmentation Pie">
+        <div class="chart-title">Segmentation (Pie)</div>
+      </div>
+
+      <div class="chart-box">
+        <img src="{{ url_for('static', filename='barchart.png') }}" alt="Orders per Customer">
+        <div class="chart-title">Orders per Customer</div>
+      </div>
+
+      <div class="chart-box">
+        <img src="{{ url_for('static', filename='prediction.png') }}" alt="Product Category Frequency">
+        <div class="chart-title">Product Category Frequency</div>
+      </div>
+
+      <div class="chart-box">
+        <img src="{{ url_for('static', filename='heatmap.png') }}" alt="Goods Affinity">
+        <div class="chart-title">Goods Affinity by Cluster</div>
+      </div>
+
+      <div class="chart-box">
+        <img src="{{ url_for('static', filename='radar.png') }}" alt="Platform Usage">
+        <div class="chart-title">Platform Usage by Cluster</div>
+      </div>
+
+      <div class="chart-box">
+        <img src="{{ url_for('static', filename='scatter.png') }}" alt="PCA Scatter">
+        <div class="chart-title">2D PCA Cluster View</div>
+      </div>
+
+      <div class="chart-box">
+        <img src="{{ url_for('static', filename='elbow.png') }}" alt="Elbow">
+        <div class="chart-title">Elbow (Inertia)</div>
+      </div>
+
+      <div class="chart-box">
+        <img src="{{ url_for('static', filename='silhouette.png') }}" alt="Silhouette">
+        <div class="chart-title">Silhouette Score</div>
+      </div>
+    </div>
+
+    <a href="/logout" class="logout-btn">Logout</a>
+  </div>
+</body>
+</html>

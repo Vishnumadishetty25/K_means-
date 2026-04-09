@@ -1,0 +1,204 @@
+/* ===== Global Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* ===== Page Background ===== */
+body {
+    background: #0a0a0a;
+    /* pure black tone */
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+
+/* ===== Form & Table Container ===== */
+.container,
+form {
+    background: #0f111a;
+    border: 1px solid #1e90ff;
+    /* neon blue */
+    border-radius: 12px;
+    padding: 30px 40px;
+    width: 100%;
+    max-width: 850px;
+    box-shadow: 0 0 25px rgba(30, 144, 255, 0.4);
+}
+
+/* ===== Headings ===== */
+h1,
+h2,
+h3 {
+    text-align: center;
+    color: #1e90ff;
+    text-shadow: 0 0 12px #1e90ff;
+    margin-bottom: 25px;
+}
+
+/* ===== Form Labels ===== */
+label {
+    display: block;
+    color: #ffffff;
+    font-weight: 600;
+    margin-top: 18px;
+    margin-bottom: 6px;
+}
+
+/* ===== Input Fields ===== */
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #1e90ff;
+    border-radius: 8px;
+    background: #0d0f18;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 8px rgba(30, 144, 255, 0.2);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #1e90ff;
+    box-shadow: 0 0 12px #1e90ff;
+}
+
+/* ===== Checkbox & Radio Groups ===== */
+.checkbox-group,
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.checkbox-group label,
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #0d0f18;
+    border: 1px solid #1e90ff;
+    border-radius: 6px;
+    padding: 8px 12px;
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(30, 144, 255, 0.3);
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.checkbox-group label:hover,
+.radio-group label:hover {
+    background: rgba(30, 144, 255, 0.15);
+    box-shadow: 0 0 10px rgba(30, 144, 255, 0.5);
+}
+
+/* ===== Buttons ===== */
+button,
+input[type="submit"],
+.download-btn {
+    width: 100%;
+    margin-top: 25px;
+    background: #1e90ff;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s, box-shadow 0.3s;
+    box-shadow: 0 0 20px rgba(30, 144, 255, 0.4);
+}
+
+button:hover,
+input[type="submit"]:hover,
+.download-btn:hover {
+    background: #339dff;
+    box-shadow: 0 0 30px rgba(30, 144, 255, 0.7);
+}
+
+/* ===== Data Table ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    color: #ffffff;
+    background: #0d0f18;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(30, 144, 255, 0.3);
+}
+
+table thead {
+    background-color: #1e90ff;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+table th,
+table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #1e90ff;
+}
+
+table tbody tr:nth-child(even) {
+    background: #0f121d;
+}
+
+table tbody tr:hover {
+    background: rgba(30, 144, 255, 0.1);
+}
+
+/* ===== Small Text or Info ===== */
+.info-text {
+    margin-top: 20px;
+    text-align: center;
+    color: #1e90ff;
+}
+
+/* ===== Admin Portal Link ===== */
+.admin-link {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    color: #1e90ff;
+    text-shadow: 0 0 10px rgba(30, 144, 255, 0.8);
+    transition: all 0.3s ease;
+}
+
+.admin-link:hover {
+    color: #39c0ff;
+    text-shadow: 0 0 18px rgba(57, 192, 255, 0.9);
+    transform: scale(1.05);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 700px) {
+    form {
+        padding: 20px;
+    }
+
+    table th,
+    table td {
+        padding: 10px;
+        font-size: 14px;
+    }
+}

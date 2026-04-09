@@ -1,0 +1,136 @@
+[
+    {
+        "name": "neeraj",
+        "gender": "Male",
+        "age": 21,
+        "income": 600000.0,
+        "goods": [
+            "Electronics"
+        ],
+        "platforms": [
+            "Amazon",
+            "Flipkart",
+            "Myntra"
+        ],
+        "orders": 12,
+        "cluster": 0,
+        "cluster_label": "Low Income / Low Orders / Younger / Goods: Electronics, Clothing / Platforms: Flipkart, Amazon, Myntra"
+    },
+    {
+        "name": "arun",
+        "gender": "Male",
+        "age": 30,
+        "income": 850000.0,
+        "goods": [
+            "Groceries",
+            "Clothing",
+            "Beauty Products"
+        ],
+        "platforms": [
+            "Meesho",
+            "Ajio"
+        ],
+        "orders": 10,
+        "cluster": 1,
+        "cluster_label": "Average Income / High Orders / Mid-age / Goods: Clothing, Groceries, Beauty Products / Platforms: Ajio, Meesho, Myntra"
+    },
+    {
+        "name": "srujan",
+        "gender": "Male",
+        "age": 22,
+        "income": 300000.0,
+        "goods": [
+            "Electronics",
+            "Clothing"
+        ],
+        "platforms": [
+            "Amazon",
+            "Flipkart"
+        ],
+        "orders": 12,
+        "cluster": 0,
+        "cluster_label": "Low Income / Low Orders / Younger / Goods: Electronics, Clothing / Platforms: Flipkart, Amazon, Myntra"
+    },
+    {
+        "name": "naman",
+        "gender": "Male",
+        "age": 27,
+        "income": 805000.0,
+        "goods": [
+            "Groceries",
+            "Clothing",
+            "Home Appliances",
+            "Sports Equipment"
+        ],
+        "platforms": [
+            "Amazon",
+            "Flipkart",
+            "Ajio",
+            "Tata Cliq"
+        ],
+        "orders": 30,
+        "cluster": 1,
+        "cluster_label": "Average Income / High Orders / Mid-age / Goods: Clothing, Groceries, Beauty Products / Platforms: Ajio, Meesho, Myntra"
+    },
+    {
+        "name": "naveen",
+        "gender": "Male",
+        "age": 28,
+        "income": 750000.0,
+        "goods": [
+            "Groceries",
+            "Clothing",
+            "Sports Equipment"
+        ],
+        "platforms": [
+            "Flipkart",
+            "Myntra",
+            "Shopclues"
+        ],
+        "orders": 25,
+        "cluster": 1,
+        "cluster_label": "Average Income / High Orders / Mid-age / Goods: Clothing, Groceries, Beauty Products / Platforms: Ajio, Meesho, Myntra"
+    },
+    {
+        "name": "hema",
+        "gender": "Female",
+        "age": 29,
+        "income": 500000.0,
+        "goods": [
+            "Groceries",
+            "Clothing",
+            "Beauty Products"
+        ],
+        "platforms": [
+            "Amazon",
+            "Myntra",
+            "Meesho",
+            "Ajio"
+        ],
+        "orders": 45,
+        "cluster": 1,
+        "cluster_label": "Average Income / High Orders / Mid-age / Goods: Clothing, Groceries, Beauty Products / Platforms: Ajio, Meesho, Myntra"
+    },
+    {
+        "name": "supriya",
+        "gender": "Female",
+        "age": 30,
+        "income": 900000.0,
+        "goods": [
+            "Groceries",
+            "Clothing",
+            "Home Appliances",
+            "Beauty Products"
+        ],
+        "platforms": [
+            "Amazon",
+            "Flipkart",
+            "Myntra",
+            "Meesho",
+            "Ajio"
+        ],
+        "orders": 29,
+        "cluster": 1,
+        "cluster_label": "Average Income / High Orders / Mid-age / Goods: Clothing, Groceries, Beauty Products / Platforms: Ajio, Meesho, Myntra"
+    }
+]
